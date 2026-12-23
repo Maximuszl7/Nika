@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#050807">
   <meta name="description" content="Nika — o agente de IA que executa o trabalho crítico da sua empresa. Planos a partir de R$ 149,90/mês. Agende uma demonstração.">
   <title>Nika — O aliado que executa</title>
@@ -589,40 +589,62 @@ img, svg { display: block; }
   .work-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
-  .wrap, .header-inner { padding: 0 20px; }
+  .wrap { padding: 0 20px; }
+  /* Header: compact pill, touch-friendly */
+  .site-header { inset: max(8px, env(safe-area-inset-top)) 12px auto; height: 56px; }
+  .header-inner { padding: 0 8px 0 18px; gap: 12px; }
   .main-nav, .header-actions .btn--sm { display: none; }
-  .menu-toggle { display: grid; }
+  .menu-toggle { display: grid; width: 44px; height: 44px; border-radius: 999px; }
+  .lang-switch { gap: 2px; }
+  .lang-btn { min-width: 36px; min-height: 44px; padding: 0 4px; }
   .mobile-nav { padding: 10px 20px 24px; }
-  .stage { padding: 68px 0; }
-  .stage--hero { min-height: auto; padding-top: 112px; padding-bottom: 72px; }
-  .hero-copy h1 { font-size: clamp(44px, 11vw, 64px); }
-  .hero-lead { font-size: 15.5px; }
-  .hero-facts { gap: 12px; margin-top: 36px; }
-  .hero-showcase { min-height: 500px; }
-  .device { width: 250px; transform: none; animation: fadeIn 460ms var(--ease-out) 120ms both; }
-  .gate-card { width: min(320px, 100%); bottom: 0; animation: launchIn 420ms var(--ease-out) 240ms both; }
-  .console-main { padding: 18px; }
-  .console-grid, .fronts-list, .flow-panel, .plans { grid-template-columns: 1fr; }
+  .mobile-nav a { padding: 15px 0; }
+  /* Stages */
+  .stage { padding: 60px 0; }
+  .stage--hero { min-height: auto; padding-top: 104px; padding-bottom: 56px; }
+  /* Hero: stacked device + gate card */
+  .hero-launch { gap: 36px; }
+  .hero-copy h1 { font-size: clamp(40px, 12vw, 58px); margin-bottom: 20px; }
+  .hero-lead { font-size: 15px; margin-bottom: 26px; }
+  .hero-actions { gap: 12px; }
+  .hero-facts { gap: 10px 16px; margin-top: 30px; padding-top: 16px; font-size: 12px; }
+  .hero-showcase { min-height: 0; flex-direction: column; gap: 0; perspective: none; padding-top: 8px; }
+  .device { width: min(260px, 78%); transform: none; animation: fadeIn 460ms var(--ease-out) 120ms both; }
+  .gate-card { position: relative; left: auto; bottom: auto; width: 100%; margin-top: -26px; z-index: 2; animation: launchIn 420ms var(--ease-out) 240ms both; }
+  /* Console */
+  .console-main { padding: 16px; }
+  .console-side { flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; }
+  .console-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .console-nav-item { min-height: 44px; }
+  .console-grid, .fronts-list, .flow-panel, .plans, .work-grid { grid-template-columns: 1fr; }
   .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--hair-dark); }
   .front { border-right: none; border-bottom: 1px solid var(--hair-dark); padding: 12px 0 !important; }
   .front:last-child { border-bottom: none; }
-  .plan { margin: 0 !important; }
+  /* Pricing */
+  .plan { margin: 0 !important; padding: 28px 22px; }
   .plan-desc { min-height: 0; }
-  .work-grid { grid-template-columns: 1fr; }
+  .plan-cycle-btn { min-height: 44px; }
+  .plan .btn { min-height: 48px; }
+  /* Final panel stays flat on touch */
+  .final-panel, .final-panel:focus-within { transform: none; }
+  /* Footer */
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
   .lang-switch--footer { flex-direction: row; gap: 18px; }
   /* Cheaper materials on small screens */
   .site-header, .mobile-nav, .console, .plan--lead { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .site-header { background: rgba(5,8,7,.92); }
+  .site-header { background: rgba(5,8,7,.94); }
   .console { background: linear-gradient(165deg, rgba(245,248,246,.08), rgba(245,248,246,.04) 45%, rgba(160,255,190,.04)); }
 }
 @media (max-width: 480px) {
   .hero-actions { flex-direction: column; align-items: stretch; }
   .btn--quiet { text-align: center; }
+  .gate-step--action { flex-wrap: wrap; row-gap: 8px; }
   .gate-approve { margin-left: 0; }
   .audit-row { grid-template-columns: 62px 1fr; }
   .audit-row span:last-child { grid-column: 2; }
+  .plan-cycle { flex-wrap: wrap; }
+  .plan-cycle-btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1992,6 +2014,8 @@ document.querySelectorAll('.faq-q').forEach(btn => btn.addEventListener('click',
   const hero = document.querySelector('.stage--hero');
   if (!motionEls.length && !hero) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  /* Mobile: skip continuous scroll motion; simple entries only */
+  if (window.matchMedia('(max-width: 760px)').matches) return;
   document.documentElement.classList.add('motion-on');
   let ticking = false;
   const update = () => {
