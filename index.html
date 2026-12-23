@@ -590,6 +590,7 @@ img, svg { display: block; }
 }
 @media (max-width: 760px) {
   .wrap { padding: 0 20px; }
+  html { scroll-padding-top: calc(env(safe-area-inset-top) + 76px); }
   /* Header: compact pill, touch-friendly */
   .site-header { inset: max(8px, env(safe-area-inset-top)) 12px auto; height: 56px; }
   .header-inner { padding: 0 8px 0 18px; gap: 12px; }
@@ -613,10 +614,23 @@ img, svg { display: block; }
   .gate-card { position: relative; left: auto; bottom: auto; width: 100%; margin-top: -26px; z-index: 2; animation: launchIn 420ms var(--ease-out) 240ms both; }
   /* Console */
   .console-main { padding: 16px; }
-  .console-side { flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; }
-  .console-nav { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .console-nav-item { min-height: 44px; }
+  .console-side {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand mode" "nav nav";
+    align-items: center;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+  .console-brand { grid-area: brand; }
+  .console-mode { grid-area: mode; }
+  .console-nav { grid-area: nav; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; width: 100%; overflow: visible; }
+  .console-nav-item { width: 100%; min-height: 44px; justify-content: center; padding: 10px 6px; font-size: 12.5px; }
   .console-grid, .fronts-list, .flow-panel, .plans, .work-grid { grid-template-columns: 1fr; }
+  .timeline, .tl-row, .tl-bar span { min-width: 0; }
+  .tl-bar { width: 100%; padding: 0 10px 0 14px; }
+  .tl-bar--mid, .tl-bar--sm { width: 100%; margin-left: 0; }
+  .delivery-visual { min-height: 150px; }
   .flow-step + .flow-step { border-left: none; border-top: 1px solid var(--hair-dark); }
   .front { border-right: none; border-bottom: 1px solid var(--hair-dark); padding: 12px 0 !important; }
   .front:last-child { border-bottom: none; }
@@ -633,7 +647,7 @@ img, svg { display: block; }
   .lang-switch--footer { flex-direction: row; gap: 18px; }
   /* Cheaper materials on small screens */
   .site-header, .mobile-nav, .console, .plan--lead { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .site-header { background: rgba(5,8,7,.94); }
+  .site-header { background: #050807; }
   .console { background: linear-gradient(165deg, rgba(245,248,246,.08), rgba(245,248,246,.04) 45%, rgba(160,255,190,.04)); }
 }
 @media (max-width: 480px) {
